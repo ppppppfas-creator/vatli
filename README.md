@@ -463,10 +463,11 @@
         <div class="flex flex-col gap-3 my-5">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div class="flex flex-wrap items-center gap-2">
-              <button onclick="filterExams('all', this)" class="exam-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-teal-600 text-white">Tất cả (3 bộ)</button>
-              <button onclick="filterExams('thptqg', this)" class="exam-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Luyện thi THPT</button>
-              <button onclick="filterExams('hocky', this)" class="exam-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Ôn tập học kì</button>
-              <button onclick="filterExams('hsg', this)" class="exam-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Nâng cao & HSG</button>
+              <button onclick="filterExams('all', this)" class="exam-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-teal-600 text-white">Tất cả (200 đề)</button>
+              <button onclick="filterExams('thptqg', this)" class="exam-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Tốt nghiệp (50)</button>
+              <button onclick="filterExams('hocky', this)" class="exam-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Học kì (50)</button>
+              <button onclick="filterExams('dgnl', this)" class="exam-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Đánh giá năng lực (50)</button>
+              <button onclick="filterExams('ontn', this)" class="exam-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Ôn thi tốt nghiệp (50)</button>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <!-- Grade Filter for Exams -->
@@ -2025,11 +2026,32 @@
       { category: 'hsg', grade: 'tonghop', title: 'Đề Thi Tuyển Chọn Đội Tuyển Olympic Vật Lí Châu Á (APhO) Việt Nam', duration: 90, tag: 'APhO Việt Nam' }
     ];
 
-    const examsData = [
-      { id: 'practice-thpt', code: 'PB-01', category: 'thptqg', grade: '12', title: 'Luyện tập tổng hợp định dạng thi THPT', source: 'Bộ câu hỏi PhysicaBook', search: 'đề thi tốt nghiệp THPT môn Vật lí', duration: 50, questionsCount: 28, tag: 'Luyện thi THPT' },
-      { id: 'practice-term', code: 'PB-02', category: 'hocky', grade: '11', title: 'Ôn tập học kì: dao động, sóng và điện học', source: 'Bộ câu hỏi PhysicaBook', search: 'đề thi học kì Vật lí 11', duration: 45, questionsCount: 28, tag: 'Ôn tập học kì' },
-      { id: 'practice-advanced', code: 'PB-03', category: 'hsg', grade: 'tonghop', title: 'Thử thách vận dụng cao và tư duy khoa học', source: 'Bộ câu hỏi PhysicaBook', search: 'đề học sinh giỏi Vật lí THPT', duration: 60, questionsCount: 28, tag: 'Nâng cao & HSG' }
-    ].map(exam => ({
+    const examGroups = [
+      { category: 'thptqg', prefix: 'TN', grade: '12', duration: 50, tag: 'Tốt nghiệp', titlePrefix: 'Đề tốt nghiệp THPT môn Vật lí', search: 'đề tốt nghiệp THPT môn Vật lí' },
+      { category: 'hocky', prefix: 'HK', grade: '12', duration: 60, tag: 'Học kì', titlePrefix: 'Đề kiểm tra học kì môn Vật lí', search: 'đề thi học kì môn Vật lí' },
+      { category: 'dgnl', prefix: 'DGNL', grade: 'tonghop', duration: 60, tag: 'Đánh giá năng lực', titlePrefix: 'Đề đánh giá năng lực tư duy Vật lí', search: 'đề đánh giá năng lực Vật lí' },
+      { category: 'ontn', prefix: 'OTTN', grade: '12', duration: 50, tag: 'Ôn thi tốt nghiệp', titlePrefix: 'Đề ôn thi tốt nghiệp THPT môn Vật lí', search: 'đề ôn thi tốt nghiệp THPT Vật lí' }
+    ];
+
+    const generatedExams = examGroups.flatMap(group =>
+      Array.from({ length: 50 }, (_, index) => {
+        const number = index + 1;
+        return {
+          id: `exam-${group.category}-${String(number).padStart(2, '0')}`,
+          code: `${group.prefix}-${String(number).padStart(3, '0')}`,
+          category: group.category,
+          grade: group.grade,
+          title: `${group.titlePrefix} - Mã đề luyện tập ${String(number).padStart(2, '0')}`,
+          source: 'Bộ đề luyện tập PhysicaBook',
+          search: `${group.search} mã đề ${number}`,
+          duration: group.duration,
+          questionsCount: 28,
+          tag: `${group.tag} • ${String(number).padStart(2, '0')}`
+        };
+      })
+    );
+
+    const examsData = generatedExams.map(exam => ({
       ...exam,
       url: `https://www.google.com/search?q=${encodeURIComponent(`site:thuvienvatly.com ${exam.search}`)}`
     }));
