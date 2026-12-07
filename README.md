@@ -4,6 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PhysicaBook — Sách Tương Tác & Ôn Thi Vật Lí Toàn Diện</title>
+  <script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']]
+    },
+    svg: { fontCache: 'global' }
+  };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -69,6 +79,9 @@
     }
     .font-mono {
       font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+    .katex, .katex * {
+      font-family: KaTeX_Main, 'Noto Serif', 'Times New Roman', serif !important;
     }
     .katex .mtext {
       font-family: 'Be Vietnam Pro', 'Noto Serif', sans-serif !important;
@@ -822,7 +835,7 @@
             <div class="p-4 rounded-2xl bg-[#F8F9FA] dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700">
               <h4 class="font-serif font-bold text-blue-950 dark:text-teal-400 text-sm mb-2">Chuyển động tròn đều & Định luật Hooke</h4>
               <div class="p-3 rounded-xl bg-white dark:bg-slate-800 text-center font-bold border border-slate-200 dark:border-slate-700">
-                $$a_{\\mathrm{ht}} = \\frac{v^2}{r} = \\omega^2 r \\qquad F_{\\mathrm{ht}} = m\\omega^2 r \\qquad F_{\\mathrm{spring}} = k|\\Delta l|$$
+                $$a_{\\text{ht}} = \\frac{v^2}{r} = \\omega^2 r \\qquad F_{\\text{ht}} = m\\omega^2 r \\qquad F_{\\text{đh}} = k|\\Delta l|$$
               </div>
             </div>
           </div>
@@ -861,7 +874,7 @@
             <div class="p-4 rounded-2xl bg-[#F8F9FA] dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700">
               <h4 class="font-serif font-bold text-blue-950 dark:text-teal-400 text-sm mb-2">Hệ thức độc lập thời gian & Chu kì con lắc</h4>
               <div class="p-3 rounded-xl bg-white dark:bg-slate-800 text-center font-bold border border-slate-200 dark:border-slate-700">
-                $$A^2 = x^2 + \\frac{v^2}{\\omega^2} \\qquad T_{\\mathrm{spring}} = 2\\pi\\sqrt{\\frac{m}{k}} \\qquad T_{\\mathrm{pendulum}} = 2\\pi\\sqrt{\\frac{\\ell}{g}}$$
+                $$A^2 = x^2 + \\frac{v^2}{\\omega^2} \\qquad T_{\\text{lò xo}} = 2\\pi\\sqrt{\\frac{m}{k}} \\qquad T_{\\text{đơn}} = 2\\pi\\sqrt{\\frac{\\ell}{g}}$$
               </div>
             </div>
           </div>
@@ -898,7 +911,7 @@
             <div class="p-4 rounded-2xl bg-[#F8F9FA] dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700">
               <h4 class="font-serif font-bold text-blue-950 dark:text-teal-400 text-sm mb-2">Sóng dừng & Giao thoa ánh sáng Young</h4>
               <div class="p-3 rounded-xl bg-white dark:bg-slate-800 text-center font-bold border border-slate-200 dark:border-slate-700">
-                $$\\ell = k\\frac{\\lambda}{2} \\text{ (two fixed ends)} \\qquad i = \\frac{\\lambda D}{a}$$
+                $$\\ell = k\\frac{\\lambda}{2} \\text{ (2 đầu cố định)} \\qquad i = \\frac{\\lambda D}{a}$$
               </div>
             </div>
           </div>
@@ -1033,9 +1046,9 @@
           {
             level: 'Vận Dụng',
             title: 'Dạng 1: Cân bằng nhiệt có kèm chuyển thể nóng chảy / hóa hơi',
-            formula: '$$\\sum Q_{\\mathrm{out}} + \\sum Q_{\\mathrm{in}} = 0$$',
-            example: 'Thả $200\\text{ g}$ nước đá ở $0^\\circ\\text{C}$ vào $500\\text{ g}$ nước ở $40^\\circ\\text{C}$. Biết $c = 4200\\text{ J/kg.K}$ và $\\lambda = 3,36\\cdot 10^5\\text{ J/kg}$. Tìm nhiệt độ cân bằng.',
-            solution: '$Q_{\\text{tan}} = 0,2 \\times 3,36\\cdot 10^5 = 67\\,200\\text{ J} < Q_{\\mathrm{out,max}} = 84\\,000\\text{ J}$.<br>Đá tan hết: $67\\,200 + 0,2 \\times 4200 t = 0,5 \\times 4200(40 - t) \\Rightarrow t \\approx 5,71^\\circ\\text{C}$.'
+            formula: '$$\\sum Q_{\\text{tỏa}} + \\sum Q_{\\text{thu}} = 0$$',
+            example: 'Thả $200\\text{ g}$ nước đá ở $0^\\circ\\text{C}$ vào $500\\text{ g}$ nước ở $40^\\circ\\text{C}$. Biết $c_{\\text{nước}} = 4200\\text{ J/kg.K}$ và $\\lambda = 3,36\\cdot 10^5\\text{ J/kg}$. Tìm nhiệt độ cân bằng.',
+            solution: '$Q_{\\text{tan}} = 0,2 \\times 3,36\\cdot 10^5 = 67\\,200\\text{ J} < Q_{\\text{tỏa max}} = 84\\,000\\text{ J}$.<br>Đá tan hết: $67\\,200 + 0,2 \\times 4200 t = 0,5 \\times 4200(40 - t) \\Rightarrow t \\approx 5,71^\\circ\\text{C}$.'
           }
         ],
         quiz: [
@@ -1194,7 +1207,7 @@
             <div class="p-4 rounded-2xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900">
               <h4 class="font-serif font-bold text-blue-950 dark:text-teal-400 text-sm mb-2">Động lực học vật rắn quay quanh trục cố định</h4>
               <div class="p-3 rounded-xl bg-white dark:bg-slate-800 text-center font-bold border border-slate-200 dark:border-slate-700">
-                $$M = I \\cdot \\gamma \\qquad L = I \\cdot \\omega = \\text{const} \\qquad W_{\\mathrm{rot}} = \\frac{1}{2}I\\omega^2$$
+                $$M = I \\cdot \\gamma \\qquad L = I \\cdot \\omega = \\text{const} \\qquad W_{\\text{đ quay}} = \\frac{1}{2}I\\omega^2$$
               </div>
               <p class="text-xs text-slate-600 dark:text-slate-300 mt-2">Moment quán tính: Trụ đặc $I = \\frac{1}{2}mR^2$; Quả cầu đặc $I = \\frac{2}{5}mR^2$; Vành tròn $I = mR^2$.</p>
             </div>
@@ -1540,46 +1553,46 @@
     // -------------------------------------------------------------------------
     const formulaConceptNotes = {
       'vl10-c1': [
-        { concept: 'Vận tốc và tốc độ trung bình', formula: '$v_{\\mathrm{tb}}=\\frac{Δx}{Δt}$; $\\bar{v}=\\frac{s}{Δt}$', meaning: 'Δx là độ dịch chuyển có hướng, s là tổng quãng đường. Vận tốc trung bình có thể âm theo trục chọn; tốc độ trung bình luôn không âm.' },
+        { concept: 'Vận tốc và tốc độ trung bình', formula: '$v_tb=Δx/Δt$; $tốc độ_tb=s/Δt$', meaning: 'Δx là độ dịch chuyển có hướng, s là tổng quãng đường. Vận tốc trung bình có thể âm theo trục chọn; tốc độ trung bình luôn không âm.' },
         { concept: 'Chuyển động thẳng biến đổi đều', formula: '$v=v₀+at$; $Δx=v₀t+at²/2$; $v²-v₀²=2aΔx$', meaning: 'v₀, v là vận tốc đầu và cuối; a không đổi; t là thời gian. Chọn chiều dương trước và giữ dấu đại số của v, a, Δx nhất quán.' },
         { concept: 'Rơi tự do', formula: '$v=v₀+gt$; $h=v₀t+gt²/2$', meaning: 'Nếu chọn chiều dương hướng xuống thì gia tốc rơi là +g; nếu chọn chiều lên thì gia tốc là −g. Dùng mô hình này khi có thể bỏ qua lực cản không khí.' },
-        { concept: 'Ném xiên', formula: '$v_x=v_0\\cos\\alpha$; $v_y=v_0\\sin\\alpha-gt$; $x=v_0\\cos\\alpha\\cdot t$; $y=v_0\\sin\\alpha\\cdot t-\\frac{gt^2}{2}$; $L=\\frac{v_0^2\\sin(2\\alpha)}{g}$; $H_{\\text{max}}=\\frac{v_0^2\\sin^2\\alpha}{2g}$', meaning: 'Tách vận tốc ban đầu theo hai trục; phương ngang không gia tốc, phương đứng có gia tốc −g nếu chiều dương hướng lên. L là tầm xa, H_max là độ cao cực đại; hai công thức sau chỉ áp dụng khi điểm ném và điểm rơi cùng độ cao, bỏ qua lực cản.' }
+        { concept: 'Ném xiên', formula: '$vₓ=v₀cosα$; $vᵧ=v₀sinα−gt$; $x=v₀cosα·t$; $y=v₀sinα·t−gt²/2$; $L=v₀²sin(2α)/g$; $H_max=v₀²sin²α/(2g)$', meaning: 'Tách vận tốc ban đầu theo hai trục; phương ngang không gia tốc, phương đứng có gia tốc −g nếu chiều dương hướng lên. L là tầm xa, H_max là độ cao cực đại; hai công thức sau chỉ áp dụng khi điểm ném và điểm rơi cùng độ cao, bỏ qua lực cản.' }
       ],
       'vl10-c2': [
         { concept: 'Định luật II Newton', formula: '$ΣF⃗=ma⃗$', meaning: 'Hợp lực ΣF⃗ tác dụng lên vật bằng khối lượng m nhân gia tốc a⃗. Đây là phương trình vectơ, dùng trong hệ quy chiếu quán tính; các lực phải là lực thật tác dụng lên đúng vật đang xét.' },
-        { concept: 'Trọng lực và phản lực', formula: '$P=mg$; mặt phẳng nghiêng: $P_{\\parallel}=mg\\sin\\alpha$, $P_{\\perp}=mg\\cos\\alpha$', meaning: 'P hướng về tâm Trái Đất; g là gia tốc trọng trường. Phản lực N vuông góc mặt tiếp xúc, không mặc định bằng mg mà phải suy ra từ phương trình lực theo phương vuông góc.' },
-        { concept: 'Ma sát và lực đàn hồi', formula: '$F_{\\mathrm{ms}}=\\mu N$; $F_{\\mathrm{dh}}=k|Δl|$', meaning: 'μ là hệ số ma sát trượt, N là phản lực; ma sát chống xu hướng trượt tương đối. k là độ cứng lò xo, Δl là độ biến dạng; định luật Hooke chỉ đúng trong giới hạn đàn hồi.' },
-        { concept: 'Lực đẩy Archimedes', formula: '$F_A=\\rho_lgV_{\\mathrm{sub}}$', meaning: 'ρ_lỏng là khối lượng riêng chất lỏng, V_chìm là thể tích phần vật ngập. Lực đẩy hướng lên và có độ lớn bằng trọng lượng chất lỏng bị vật chiếm chỗ.' }
+        { concept: 'Trọng lực và phản lực', formula: '$P=mg$; mặt phẳng nghiêng: $P_song song=mg sinα$, $P_vuông góc=mg cosα$', meaning: 'P hướng về tâm Trái Đất; g là gia tốc trọng trường. Phản lực N vuông góc mặt tiếp xúc, không mặc định bằng mg mà phải suy ra từ phương trình lực theo phương vuông góc.' },
+        { concept: 'Ma sát và lực đàn hồi', formula: '$F_ms trượt=μN$; $F_đh=k|Δl|$', meaning: 'μ là hệ số ma sát trượt, N là phản lực; ma sát chống xu hướng trượt tương đối. k là độ cứng lò xo, Δl là độ biến dạng; định luật Hooke chỉ đúng trong giới hạn đàn hồi.' },
+        { concept: 'Lực đẩy Archimedes', formula: '$F_A=ρ_lỏng gV_chìm$', meaning: 'ρ_lỏng là khối lượng riêng chất lỏng, V_chìm là thể tích phần vật ngập. Lực đẩy hướng lên và có độ lớn bằng trọng lượng chất lỏng bị vật chiếm chỗ.' }
       ],
       'vl10-c3': [
         { concept: 'Công của lực không đổi', formula: '$A=Fs cosα$', meaning: 'F là độ lớn lực, s là độ dịch chuyển, α là góc giữa lực và độ dịch chuyển. Công dương khi lực hỗ trợ chuyển động, âm khi cản trở, bằng 0 khi vuông góc.' },
-        { concept: 'Động năng và định lí động năng', formula: '$W_k=\\frac{mv^2}{2}$; $A_{\\mathrm{net}}=ΔW_k$', meaning: 'Động năng phụ thuộc khối lượng và tốc độ, không phụ thuộc chiều chuyển động. Tổng công của mọi lực bằng độ biến thiên động năng; hệ thức vẫn dùng được khi có ma sát.' },
-        { concept: 'Thế năng và cơ năng', formula: '$W_p=mgh$; $W_s=\\frac{kx^2}{2}$; $W=W_k+W_p$', meaning: 'h được đo từ mốc thế năng đã chọn; x là độ biến dạng lò xo. Cơ năng bảo toàn khi chỉ có lực thế sinh công; nếu ma sát sinh công thì cần tính cả công của lực không bảo toàn.' },
-        { concept: 'Công suất và hiệu suất', formula: '$P=\\frac{A}{t}$; $H=\\frac{A_{\\mathrm{useful}}}{A_{\\mathrm{total}}}$', meaning: 'P cho biết tốc độ thực hiện công; với lực cùng hướng vận tốc, P=Fv. Hiệu suất là tỉ số năng lượng hoặc công có ích trên phần cung cấp, thường biểu diễn theo phần trăm và không vượt 100%.' }
+        { concept: 'Động năng và định lí động năng', formula: '$W_đ=mv²/2$; $A_tổng=ΔW_đ$', meaning: 'Động năng phụ thuộc khối lượng và tốc độ, không phụ thuộc chiều chuyển động. Tổng công của mọi lực bằng độ biến thiên động năng; hệ thức vẫn dùng được khi có ma sát.' },
+        { concept: 'Thế năng và cơ năng', formula: '$W_t=mgh$; $W_đh=kx²/2$; $W=W_đ+W_t$', meaning: 'h được đo từ mốc thế năng đã chọn; x là độ biến dạng lò xo. Cơ năng bảo toàn khi chỉ có lực thế sinh công; nếu ma sát sinh công thì cần tính cả công của lực không bảo toàn.' },
+        { concept: 'Công suất và hiệu suất', formula: '$P=A/t$; $H=A_ích/A_toàn$', meaning: 'P cho biết tốc độ thực hiện công; với lực cùng hướng vận tốc, P=Fv. Hiệu suất là tỉ số năng lượng hoặc công có ích trên phần cung cấp, thường biểu diễn theo phần trăm và không vượt 100%.' }
       ],
       'vl10-c4': [
-        { concept: 'Động lượng', formula: '$\\vec{p}=m\\vec{v}$', meaning: 'Động lượng là vectơ cùng hướng với vận tốc; đơn vị kg·m/s. Hai vật cùng tốc độ nhưng khác khối lượng có động lượng khác nhau.' },
-        { concept: 'Xung lượng của lực', formula: '$\\vec{F}Δt=Δ\\vec{p}$', meaning: 'Với lực không đổi, xung lượng bằng lực nhân khoảng thời gian tác dụng và bằng độ biến thiên động lượng. Trong va chạm ngắn, xung lượng ngoại lực có thể nhỏ so với xung lượng nội lực.' },
-        { concept: 'Bảo toàn động lượng', formula: '$Σ\\vec{p}_{\\mathrm{before}}=Σ\\vec{p}_{\\mathrm{after}}$', meaning: 'Áp dụng cho hệ cô lập hoặc khi tổng xung lượng ngoại lực trong khoảng xét bằng không/không đáng kể. Viết theo vectơ rồi chiếu lên trục; trong một chiều phải giữ dấu vận tốc.' },
-        { concept: 'Va chạm mềm và đàn hồi', formula: '$m_1\\vec{v}_1+m_2\\vec{v}_2=(m_1+m_2)\\vec{v}$', meaning: 'Công thức sau va chạm dùng khi hai vật dính nhau. Động lượng được bảo toàn nếu hệ kín; động năng chỉ bảo toàn trong va chạm đàn hồi lí tưởng, không áp dụng cho va chạm mềm.' }
+        { concept: 'Động lượng', formula: '$p⃗=mv⃗$', meaning: 'Động lượng là vectơ cùng hướng với vận tốc; đơn vị kg·m/s. Hai vật cùng tốc độ nhưng khác khối lượng có động lượng khác nhau.' },
+        { concept: 'Xung lượng của lực', formula: '$F⃗Δt=Δp⃗$', meaning: 'Với lực không đổi, xung lượng bằng lực nhân khoảng thời gian tác dụng và bằng độ biến thiên động lượng. Trong va chạm ngắn, xung lượng ngoại lực có thể nhỏ so với xung lượng nội lực.' },
+        { concept: 'Bảo toàn động lượng', formula: '$Σp⃗_trước=Σp⃗_sau$', meaning: 'Áp dụng cho hệ cô lập hoặc khi tổng xung lượng ngoại lực trong khoảng xét bằng không/không đáng kể. Viết theo vectơ rồi chiếu lên trục; trong một chiều phải giữ dấu vận tốc.' },
+        { concept: 'Va chạm mềm và đàn hồi', formula: '$m₁v⃗₁+m₂v⃗₂=(m₁+m₂)v⃗$', meaning: 'Công thức sau va chạm dùng khi hai vật dính nhau. Động lượng được bảo toàn nếu hệ kín; động năng chỉ bảo toàn trong va chạm đàn hồi lí tưởng, không áp dụng cho va chạm mềm.' }
       ],
       'vl10-c5': [
         { concept: 'Tốc độ góc, chu kì, tần số', formula: '$ω=Δφ/Δt=2π/T=2πf$; $v=ωr$', meaning: 'Δφ đo bằng radian; T là thời gian một vòng, f là số vòng mỗi giây. Quan hệ v=ωr liên hệ tốc độ dài với tốc độ góc tại bán kính r.' },
-        { concept: 'Gia tốc và lực hướng tâm', formula: '$a_{\\text{ht}}=\\frac{v^2}{r}=ω^2r$; $F_{\\text{ht}}=\\frac{mv^2}{r}$', meaning: 'Gia tốc hướng vào tâm quỹ đạo, làm đổi hướng vận tốc. F_ht là hợp lực theo phương bán kính, có thể do lực căng, ma sát, trọng lực hoặc tổng hợp nhiều lực tạo nên.' },
-        { concept: 'Định luật Hooke', formula: '$F_{\\mathrm{dh}}=k|Δl|$', meaning: 'k là độ cứng lò xo (N/m), Δl là độ biến dạng (m). Lực đàn hồi có chiều chống lại biến dạng; công thức độ lớn chỉ đúng trong giới hạn đàn hồi.' },
+        { concept: 'Gia tốc và lực hướng tâm', formula: '$a_ht=v²/r=ω²r$; $F_ht=mv²/r$', meaning: 'Gia tốc hướng vào tâm quỹ đạo, làm đổi hướng vận tốc. F_ht là hợp lực theo phương bán kính, có thể do lực căng, ma sát, trọng lực hoặc tổng hợp nhiều lực tạo nên.' },
+        { concept: 'Định luật Hooke', formula: '$F_đh=k|Δl|$', meaning: 'k là độ cứng lò xo (N/m), Δl là độ biến dạng (m). Lực đàn hồi có chiều chống lại biến dạng; công thức độ lớn chỉ đúng trong giới hạn đàn hồi.' },
         { concept: 'Cân bằng lò xo treo', formula: '$kΔl₀=mg$', meaning: 'Ở cân bằng tĩnh, lực đàn hồi cân bằng trọng lực. Δl₀ là độ giãn khi cân bằng, không phải li độ dao động; chỉ dùng khi vật đứng yên hoặc xét vị trí cân bằng.' }
       ],
       'vl11-c1': [
         { concept: 'Phương trình dao động điều hòa', formula: '$x=A cos(ωt+φ)$; $v=−ωA sin(ωt+φ)$; $a=−ω²x$', meaning: 'A là biên độ, ω là tần số góc, φ là pha ban đầu. x, v, a phụ thuộc thời gian; dấu âm trong gia tốc cho biết gia tốc luôn hướng về vị trí cân bằng.' },
         { concept: 'Hệ thức độc lập thời gian', formula: '$A²=x²+v²/ω²$', meaning: 'Liên hệ biên độ A với li độ x và vận tốc v tại cùng một thời điểm, không cần biết pha. Đổi đơn vị x, v nhất quán và dùng ω theo rad/s.' },
-        { concept: 'Chu kì con lắc', formula: '$T_{\\mathrm{spring}}=2π\\sqrt{\\frac{m}{k}}$; $T_{\\mathrm{pendulum}}=2π\\sqrt{\\frac{l}{g}}$', meaning: 'm là khối lượng, k là độ cứng; l là chiều dài con lắc đơn. Công thức con lắc lò xo giả thiết lò xo lí tưởng; con lắc đơn cần góc dao động nhỏ.' },
+        { concept: 'Chu kì con lắc', formula: '$T_lò xo=2π√(m/k)$; $T_đơn=2π√(l/g)$', meaning: 'm là khối lượng, k là độ cứng; l là chiều dài con lắc đơn. Công thức con lắc lò xo giả thiết lò xo lí tưởng; con lắc đơn cần góc dao động nhỏ.' },
         { concept: 'Cơ năng dao động', formula: '$W=kA²/2=mω²A²/2$', meaning: 'Cơ năng không đổi trong dao động điều hòa lí tưởng. Ở biên năng lượng là thế năng đàn hồi; qua vị trí cân bằng năng lượng là động năng.' }
       ],
       'vl11-c2': [
         { concept: 'Sóng cơ', formula: '$v=fλ$; $T=1/f$', meaning: 'v là tốc độ truyền sóng trong môi trường, f do nguồn quyết định, λ là bước sóng và T là chu kì. Khi sóng sang môi trường khác, tốc độ và bước sóng có thể đổi nhưng tần số nguồn giữ nguyên.' },
         { concept: 'Độ lệch pha và giao thoa', formula: '$Δφ=2πΔd/λ$; cùng pha: $Δd=kλ$ (cực đại)', meaning: 'Δd là hiệu đường đi, k là số nguyên. Với hai nguồn cùng pha, cực tiểu ở $Δd=(k+1/2)λ$; điều kiện này đổi nếu hai nguồn ngược pha.' },
         { concept: 'Sóng dừng trên dây', formula: '$L=nλ/2$ (hai đầu cố định); khoảng nút liên tiếp $=λ/2$', meaning: 'n là số bó sóng nguyên trên dây dài L. Nút đứng yên, bụng dao động cực đại; nếu một đầu cố định, một đầu tự do thì điều kiện cộng hưởng khác.' },
-        { concept: 'Giao thoa khe Young', formula: '$i=\\frac{λD}{a}$; $x_s=ki$; $x_t=(k+\\frac{1}{2})i$', meaning: 'D là khoảng cách từ hai khe đến màn, a là khoảng cách hai khe, i là khoảng vân. x_s và x_t lần lượt là vị trí vân sáng và vân tối tính từ vân trung tâm; góc nhỏ và D lớn so với a.' }
+        { concept: 'Giao thoa khe Young', formula: '$i=λD/a$; $x_s=ki$; $x_t=(k+1/2)i$', meaning: 'D là khoảng cách từ hai khe đến màn, a là khoảng cách hai khe, i là khoảng vân. x_s và x_t lần lượt là vị trí vân sáng và vân tối tính từ vân trung tâm; góc nhỏ và D lớn so với a.' }
       ],
       'vl11-c3': [
         { concept: 'Định luật Coulomb', formula: '$F=k|q₁q₂|/(ε_r r²)$', meaning: 'q₁, q₂ là điện tích điểm, r là khoảng cách, ε_r là hằng số điện môi tương đối. Lực nằm trên đường nối hai điện tích; cùng dấu đẩy nhau, trái dấu hút nhau.' },
@@ -1603,25 +1616,25 @@
         { concept: 'Định luật Boyle', formula: '$pV=const$ (T không đổi)', meaning: 'Với một lượng khí xác định ở nhiệt độ không đổi, áp suất tỉ lệ nghịch với thể tích. Dùng áp suất tuyệt đối và cùng đơn vị thể tích trong hai trạng thái.' },
         { concept: 'Định luật Charles và Gay-Lussac', formula: '$V/T=const$ (p không đổi); $p/T=const$ (V không đổi)', meaning: 'T là nhiệt độ tuyệt đối tính bằng kelvin. Không thay nhiệt độ Celsius trực tiếp vào tỉ số; các hệ thức áp dụng cho cùng lượng khí.' },
         { concept: 'Phương trình trạng thái khí lí tưởng', formula: '$pV=nRT$; $p₁V₁/T₁=p₂V₂/T₂$', meaning: 'n là số mol, R là hằng số khí lí tưởng. Dạng tỉ lệ giữa hai trạng thái chỉ dùng khi lượng khí không đổi; cần dùng bộ đơn vị tương thích với R.' },
-        { concept: 'Thuyết động học phân tử', formula: '$p=\\frac{1}{3}n_0m\\overline{v^2}$; $\\overline{E}_k=\\frac{3}{2}kT$', meaning: 'n₀ là mật độ phân tử, m là khối lượng một phân tử, v²_tb là bình phương tốc độ trung bình; k là hằng số Boltzmann. Mô hình khí lí tưởng bỏ qua kích thước phân tử và lực tương tác ngoài va chạm.' }
+        { concept: 'Thuyết động học phân tử', formula: '$p=(1/3) n₀m v²_tb$; $Ē_đ=3kT/2$', meaning: 'n₀ là mật độ phân tử, m là khối lượng một phân tử, v²_tb là bình phương tốc độ trung bình; k là hằng số Boltzmann. Mô hình khí lí tưởng bỏ qua kích thước phân tử và lực tương tác ngoài va chạm.' }
       ],
       'vl12-c3': [
         { concept: 'Lực từ lên dây dẫn', formula: '$F=BIl sinθ$', meaning: 'B là cảm ứng từ, I là dòng điện, l là chiều dài đoạn dây trong từ trường, θ là góc giữa dây và vectơ B. Lực cực đại khi dây vuông góc B, bằng 0 khi song song.' },
-        { concept: 'Từ thông', formula: '$Φ=BS\\cos\\alpha$; cuộn N vòng: $Φ_{\\text{tổng}}=NBS\\cos\\alpha$', meaning: 'S là diện tích vòng dây, α là góc giữa pháp tuyến mặt và B. Từ thông thay đổi khi B, S hoặc hướng đặt khung thay đổi.' },
+        { concept: 'Từ thông', formula: '$Φ=BS cosα$; cuộn N vòng: $Φ_tổng=NBS cosα$', meaning: 'S là diện tích vòng dây, α là góc giữa pháp tuyến mặt và B. Từ thông thay đổi khi B, S hoặc hướng đặt khung thay đổi.' },
         { concept: 'Faraday–Lenz', formula: '$e_c=−NΔΦ/Δt$', meaning: 'Độ lớn suất điện động cảm ứng tỉ lệ tốc độ biến thiên từ thông qua mỗi vòng và số vòng N. Dấu âm biểu thị chiều dòng cảm ứng chống lại sự biến thiên từ thông gây ra nó.' },
         { concept: 'Máy biến áp lí tưởng', formula: '$U₁/U₂=N₁/N₂$; $U₁I₁≈U₂I₂$', meaning: 'N₁, N₂ là số vòng sơ cấp, thứ cấp; các U, I là giá trị hiệu dụng. Máy biến áp cần từ thông biến thiên, nên hoạt động với dòng xoay chiều; bỏ qua hao phí trong mô hình lí tưởng.' }
       ],
       'vl12-c4': [
-        { concept: 'Kí hiệu và thành phần hạt nhân', formula: '${}^{A}_{Z}X$; $N=A-Z$', meaning: 'A là số nucleon, Z là số proton, N là số neutron. Điện tích hạt nhân là +Ze; đồng vị có cùng Z nhưng khác A.' },
-        { concept: 'Độ hụt khối và năng lượng liên kết', formula: '$Δm=Zm_p+Nm_n-m_N$; $W_{\\mathrm{lk}}=Δmc^2$', meaning: 'Độ hụt khối là chênh lệch khối lượng giữa các nucleon rời và hạt nhân liên kết. Nếu Δm tính theo u thì $W_{\\mathrm{lk}}(\\mathrm{MeV})=Δm(\\mathrm{u})\\cdot 931,5$; năng lượng liên kết riêng dùng so sánh độ bền.' },
+        { concept: 'Kí hiệu và thành phần hạt nhân', formula: '$ᴬ_ZX$; $N=A−Z$', meaning: 'A là số nucleon, Z là số proton, N là số neutron. Điện tích hạt nhân là +Ze; đồng vị có cùng Z nhưng khác A.' },
+        { concept: 'Độ hụt khối và năng lượng liên kết', formula: '$Δm=Zm_p+Nm_n−m_hạt nhân$; $W_lk=Δmc²$', meaning: 'Độ hụt khối là chênh lệch khối lượng giữa các nucleon rời và hạt nhân liên kết. Nếu Δm tính theo u thì $W_lk(MeV)=Δm(u)·931,5$; năng lượng liên kết riêng dùng so sánh độ bền.' },
         { concept: 'Định luật phóng xạ', formula: '$N=N₀·2^{-t/T}=N₀e^{-λt}$; $λ=ln2/T$', meaning: 'N₀ và N là số hạt chưa phân rã lúc đầu và thời điểm t; T là chu kì bán rã, λ là hằng số phóng xạ. Thời gian và T phải dùng cùng đơn vị.' },
         { concept: 'Độ phóng xạ', formula: '$H=λN$; $H=H₀·2^{-t/T}$', meaning: 'H đo số phân rã trung bình trong một đơn vị thời gian, đơn vị SI là becquerel (Bq). Độ phóng xạ giảm cùng quy luật với số hạt nhân mẹ còn lại.' }
       ],
       'adv-c14': [
         { concept: 'Động học quay', formula: '$ω=ω₀+αt$; $Δφ=ω₀t+αt²/2$', meaning: 'ω là tốc độ góc, α là gia tốc góc; các công thức tương tự chuyển động thẳng biến đổi đều khi α không đổi. Góc đo bằng radian.' },
         { concept: 'Mômen lực và phương trình quay', formula: '$M=F d⊥$; $ΣM=Iα$', meaning: 'd⊥ là cánh tay đòn vuông góc từ trục tới giá lực. I là mômen quán tính đối với chính trục xét; phải dùng cùng một trục trong mọi đại lượng.' },
-        { concept: 'Động năng quay và lăn', formula: '$W_{\\text{quay}}=\\frac{Iω^2}{2}$; lăn không trượt: $v_{\\text{cm}}=ωR$', meaning: 'Động năng của vật lăn bằng tổng động năng tịnh tiến của khối tâm và động năng quay quanh khối tâm. Quan hệ v=ωR chỉ đúng khi tiếp xúc lăn không trượt.' },
-        { concept: 'Mômen quán tính và mômen động lượng', formula: '$I_{\\mathrm{ring}}=mR^2$; $I_{\\mathrm{cylinder}}=\\frac{mR^2}{2}$; $I_{\\mathrm{sphere}}=\\frac{2mR^2}{5}$; $L=Iω$', meaning: 'I phụ thuộc khối lượng, hình dạng, phân bố khối lượng và trục quay; các giá trị trên áp dụng cho vật đồng chất quanh trục đối xứng thích hợp. Mômen động lượng L được bảo toàn khi tổng mômen ngoại lực đối với trục bằng không.' }
+        { concept: 'Động năng quay và lăn', formula: '$W_quay=Iω²/2$; lăn không trượt: $v_cm=ωR$', meaning: 'Động năng của vật lăn bằng tổng động năng tịnh tiến của khối tâm và động năng quay quanh khối tâm. Quan hệ v=ωR chỉ đúng khi tiếp xúc lăn không trượt.' },
+        { concept: 'Mômen quán tính và mômen động lượng', formula: '$I_vành=mR²$; $I_trụ=mR²/2$; $I_cầu=2mR²/5$; $L=Iω$', meaning: 'I phụ thuộc khối lượng, hình dạng, phân bố khối lượng và trục quay; các giá trị trên áp dụng cho vật đồng chất quanh trục đối xứng thích hợp. Mômen động lượng L được bảo toàn khi tổng mômen ngoại lực đối với trục bằng không.' }
       ],
       'adv-c15': [
         { concept: 'Nhiệt dung mol', formula: '$Q=nC_VΔT$ (đẳng tích); $Q=nC_pΔT$ (đẳng áp)', meaning: 'n là số mol, C_V và C_p là nhiệt dung mol ở thể tích và áp suất không đổi. Với khí lí tưởng, $C_p−C_V=R$; đẳng áp cần nhiệt lượng lớn hơn vì khí còn thực hiện công nở.' },
@@ -1819,7 +1832,7 @@
         { grade: '10', q: 'Dưới tác dụng của hợp lực $F = 20\\text{ N}$, một vật khối lượng $m = 4\\text{ kg}$ thu được gia tốc có độ lớn:', opts: ['$5\\text{ m/s}^2$', '$80\\text{ m/s}^2$', '$0,2\\text{ m/s}^2$', '$16\\text{ m/s}^2$'], ans: 0, sol: '$a = F/m = 20/4 = 5\\text{ m/s}^2$.' },
         { grade: '10', q: 'Một vật khối lượng $2\\text{ kg}$ chuyển động với tốc độ $5\\text{ m/s}$ thì có động lượng bằng:', opts: ['$10\\text{ kg.m/s}$', '$25\\text{ kg.m/s}$', '$2,5\\text{ kg.m/s}$', '$50\\text{ kg.m/s}$'], ans: 0, sol: '$p = mv = 2 \\times 5 = 10\\text{ kg.m/s}$.' },
         { grade: '10', q: 'Một động cơ thực hiện công $15\\text{ kJ}$ trong thời gian $30\\text{ s}$. Công suất trung bình của động cơ là:', opts: ['$500\\text{ W}$', '$450\\text{ W}$', '$2000\\text{ W}$', '$50\\text{ W}$'], ans: 0, sol: '$\\mathscr{P} = \\frac{A}{t} = \\frac{15000}{30} = 500\\text{ W}$.' },
-        { grade: '10', q: 'Lò xo có độ cứng $k = 100\\text{ N/m}$ bị giãn đoạn $\\Delta l = 4\\text{ cm}$. Độ lớn lực đàn hồi của lò xo bằng:', opts: ['$4\\text{ N}$', '$400\\text{ N}$', '$25\\text{ N}$', '$0,04\\text{ N}$'], ans: 0, sol: '$F_{\\mathrm{spring}} = k|\\Delta l| = 100 \\times 0,04 = 4\\text{ N}$.' },
+        { grade: '10', q: 'Lò xo có độ cứng $k = 100\\text{ N/m}$ bị giãn đoạn $\\Delta l = 4\\text{ cm}$. Độ lớn lực đàn hồi của lò xo bằng:', opts: ['$4\\text{ N}$', '$400\\text{ N}$', '$25\\text{ N}$', '$0,04\\text{ N}$'], ans: 0, sol: '$F_{\\text{đh}} = k|\\Delta l| = 100 \\times 0,04 = 4\\text{ N}$.' },
         // Tổng hợp / HSG / ĐGTD
         { grade: 'tonghop', q: 'Một vệ tinh nhân tạo chuyển động tròn đều quanh Trái Đất ở độ cao bằng bán kính Trái Đất $R$. Biết gia tốc rơi tự do tại mặt đất là $g_0$. Tốc độ dài của vệ tinh bằng:', opts: ['$\\sqrt{\\frac{g_0 R}{2}}$', '$\\sqrt{g_0 R}$', '$\\sqrt{2 g_0 R}$', '$\\frac{1}{2}\\sqrt{g_0 R}$'], ans: 0, sol: 'Bán kính quỹ đạo $r = 2R \\Rightarrow \\frac{GM}{(2R)^2} = \\frac{v^2}{2R} \\Rightarrow v = \\sqrt{\\frac{g_0 R}{2}}$.' },
         { grade: 'tonghop', q: 'Một khối trụ đặc đồng chất lăn không trượt xuống mặt phẳng nghiêng góc $\\alpha$. Gia tốc khối tâm của khối trụ là:', opts: ['$\\frac{2}{3}g\\sin\\alpha$', '$g\\sin\\alpha$', '$\\frac{1}{2}g\\sin\\alpha$', '$\\frac{5}{7}g\\sin\\alpha$'], ans: 0, sol: '$a = \\frac{g\\sin\\alpha}{1 + I/(mR^2)} = \\frac{g\\sin\\alpha}{1 + 0,5} = \\frac{2}{3}g\\sin\\alpha$.' },
