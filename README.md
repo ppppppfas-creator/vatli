@@ -1,3 +1,48 @@
+
+Gemini
+Cuộc trò chuyện mới
+Thư viện
+Đã lên lịch
+Sinh viên
+
+Hiện thêm
+Sổ ghi chú mới
+Phương Pháp Bấm Máy Tính Casio Giải Nhanh Toán Thi Đại Học
+Hành Trình Phát Triển Của Bitex Và Casio
+Modern Livestock Production and Poultry Management Systems
+Tất cả sổ ghi chú
+Tìm chữ số tận cùng bằng Euler và CRT
+Kế hoạch giảm cân cho nam sinh
+Lỗi lum la z
+Chọn toàn bộ chat
+Sửa lỗi thí nghiệm
+Kết nối Google Drive
+Chi phí sử dụng AI
+Hỗ trợ giải đề
+Hướng dẫn giải bài toán bơm bóng khí lý tưởng
+Đường Lối Kháng Chiến
+Câu nói của Bác
+Tác Phẩm Kháng Chiến Nhất Định Thắng Lợi
+Lời kêu gọi kháng chiến
+Lời kêu gọi kháng chiến
+Lời kêu gọi kháng chiến
+Viết phương trình mặt phẳng
+Phân tích màn hình điện thoại
+Tính giới hạn hàm số
+Giải thích lỗi sai Câu 3
+Giải thích đáp án thủy sản
+Minimalist Symbolic Exchange
+Đáp Án Phát Triển Thủy Sản
+Minimalist Dot Exchange
+Minimalist Dot Dialogue
+Trò chuyện với Gemini
+fix dùm tôi lỗi phông chữ và lỗi khung của mấy thí nghiệm
+
+File HTML đã được sửa lỗi phông chữ tiếng Việt và lỗi khung canvas thí nghiệm:
+
+Biểu tượng HTML
+physicabook_fixed
+<!DOCTYPE html>
 <html lang="vi" class="light">
 <head>
   <meta charset="UTF-8" />
@@ -10,7 +55,7 @@
   <!-- Google Fonts: Inter & Merriweather -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap&subset=vietnamese" rel="stylesheet">
 
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
@@ -28,9 +73,9 @@
         theme: {
           extend: {
             fontFamily: {
-              sans: ['Inter', 'sans-serif'],
-              serif: ['Merriweather', 'serif'],
-              mono: ['JetBrains Mono', 'monospace']
+              sans: ['"Be Vietnam Pro"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+              serif: ['Merriweather', '"Noto Serif"', 'Georgia', 'serif'],
+              mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace']
             },
             colors: {
               paper: {
@@ -57,9 +102,24 @@
   <style>
     /* Custom scrollbar & Book page aesthetics */
     body {
+      font-family: 'Be Vietnam Pro', 'Inter', system-ui, -apple-system, sans-serif;
+      font-feature-settings: "kern" 1, "liga" 1;
+      text-rendering: optimizeLegibility;
       background-color: #FDFBF7;
       color: #1E293B;
       transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    .font-serif {
+      font-family: 'Merriweather', 'Noto Serif', Georgia, serif;
+    }
+    .font-mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+    .katex, .katex * {
+      font-family: KaTeX_Main, 'Noto Serif', 'Times New Roman', serif !important;
+    }
+    .katex .mtext {
+      font-family: 'Be Vietnam Pro', 'Noto Serif', sans-serif !important;
     }
     header.sticky {
       background-color: rgba(242, 246, 242, 0.96);
@@ -376,11 +436,11 @@
         <!-- Lab Workspace Grid -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
           <!-- Canvas Display -->
-          <div class="lg:col-span-8 flex flex-col">
-            <div id="canvasContainer" class="relative w-full h-[360px] sm:h-[420px] rounded-2xl overflow-hidden border-2 border-slate-200 dark:border-slate-700 bg-slate-950">
+          <div class="lg:col-span-8 flex flex-col min-w-0">
+            <div id="canvasContainer" class="relative w-full h-[380px] sm:h-[440px] min-h-[340px] rounded-2xl overflow-hidden border-2 border-slate-200 dark:border-slate-700 bg-[#090D16] shadow-inner">
               <canvas id="physicsCanvas" class="w-full h-full block"></canvas>
               <!-- Live Telemetry Overlay -->
-              <div id="labTelemetry" class="absolute top-3 left-3 bg-slate-900/85 backdrop-blur-md text-white px-3.5 py-2.5 rounded-xl border border-slate-700 text-xs font-mono space-y-1">
+              <div id="labTelemetry" class="absolute top-3 left-3 max-w-[calc(100%-1.5rem)] bg-slate-900/85 backdrop-blur-md text-white px-3.5 py-2 rounded-xl border border-slate-700/90 text-xs font-mono space-y-0.5 pointer-events-none shadow-lg">
                 <!-- Dynamic stats -->
               </div>
             </div>
@@ -2743,6 +2803,7 @@
       const ch = curriculumData.find(c => c.id === appState.currentChapterId) || curriculumData[0];
       switchMainTab('lab');
       selectLab(ch.labId || 'projectile');
+      requestAnimationFrame(resizePhysicsCanvas);
     }
 
     function askTutorAboutChapter() {
@@ -2905,12 +2966,26 @@
       initGasParticles();
     }
 
+    let labLogicalW = 720;
+    let labLogicalH = 420;
+
     function resizePhysicsCanvas() {
       const container = document.getElementById('canvasContainer');
       const canvas = document.getElementById('physicsCanvas');
       if (!container || !canvas) return;
-      canvas.width = container.clientWidth;
-      canvas.height = container.clientHeight;
+      const rect = container.getBoundingClientRect();
+      const w = Math.max(300, Math.floor(rect.width || container.clientWidth || 720));
+      const h = Math.max(320, Math.floor(rect.height || container.clientHeight || 420));
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      labLogicalW = w;
+      labLogicalH = h;
+      if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
     function wavelengthToRGB(wl) {
@@ -2926,13 +3001,24 @@
 
     function drawPhysicsLab() {
       const canvas = document.getElementById('physicsCanvas');
-      if (!canvas || document.getElementById('view-lab').classList.contains('hidden')) {
+      const viewLab = document.getElementById('view-lab');
+      if (!canvas || !viewLab || viewLab.classList.contains('hidden')) {
         requestAnimationFrame(drawPhysicsLab);
         return;
       }
+
+      const container = document.getElementById('canvasContainer');
+      if (container) {
+        const curW = Math.floor(container.clientWidth);
+        const curH = Math.floor(container.clientHeight);
+        if (curW > 0 && curH > 0 && (curW !== labLogicalW || curH !== labLogicalH)) {
+          resizePhysicsCanvas();
+        }
+      }
+
       const ctx = canvas.getContext('2d');
-      const W = canvas.width;
-      const H = canvas.height;
+      const W = labLogicalW;
+      const H = labLogicalH;
       const telemetry = document.getElementById('labTelemetry');
 
       ctx.fillStyle = '#090D16';
@@ -2944,24 +3030,31 @@
 
       if (appState.labPlaying) labTime += 0.025;
 
-      // 1. PROJECTILE
+      // 1. PROJECTILE (Auto-scaled to fit frame cleanly)
       if (appState.activeLab === 'projectile') {
         const rad = (labParams.angle * Math.PI) / 180;
         const vx = labParams.v0 * Math.cos(rad);
         const vy0 = labParams.v0 * Math.sin(rad);
         const totalT = (2 * vy0) / labParams.g;
+        const maxRange = Math.max(10, vx * totalT);
+        const maxHeight = Math.max(5, (vy0 * vy0) / (2 * labParams.g));
+
+        const padL = 44, padR = 36, padT = 86, padB = 38;
+        const availW = Math.max(120, W - padL - padR);
+        const availH = Math.max(120, H - padT - padB);
+        const scale = Math.min(availW / maxRange, availH / maxHeight);
+
         const t = labTime % (totalT + 0.8);
         const activeT = Math.min(t, totalT);
-        const scale = Math.min(W / 130, H / 75);
-        const groundY = H - 40;
-        const startX = 50;
+        const groundY = H - padB;
+        const startX = padL;
 
         ctx.strokeStyle = '#0D9488'; ctx.lineWidth = 3;
         ctx.beginPath(); ctx.moveTo(20, groundY); ctx.lineTo(W - 20, groundY); ctx.stroke();
 
-        ctx.strokeStyle = 'rgba(245, 158, 11, 0.7)'; ctx.setLineDash([5, 5]);
+        ctx.strokeStyle = 'rgba(245, 158, 11, 0.75)'; ctx.lineWidth = 2; ctx.setLineDash([5, 5]);
         ctx.beginPath();
-        for (let st = 0; st <= activeT; st += 0.03) {
+        for (let st = 0; st <= activeT; st += Math.max(0.015, totalT / 120)) {
           const px = startX + vx * st * scale;
           const py = groundY - (vy0 * st - 0.5 * labParams.g * st * st) * scale;
           if (st === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
@@ -2971,73 +3064,84 @@
         const curX = startX + vx * activeT * scale;
         const curY = groundY - (vy0 * activeT - 0.5 * labParams.g * activeT * activeT) * scale;
         const curVy = vy0 - labParams.g * activeT;
+        const vecScale = Math.min(1.3, 45 / Math.max(15, labParams.v0));
 
         ctx.strokeStyle = '#38BDF8'; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.moveTo(curX, curY); ctx.lineTo(curX + vx * 1.5, curY); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(curX, curY); ctx.lineTo(curX + vx * vecScale, curY); ctx.stroke();
         ctx.strokeStyle = '#F43F5E';
-        ctx.beginPath(); ctx.moveTo(curX, curY); ctx.lineTo(curX, curY - curVy * 1.5); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(curX, curY); ctx.lineTo(curX, curY - curVy * vecScale); ctx.stroke();
 
         ctx.fillStyle = '#F59E0B';
-        ctx.beginPath(); ctx.arc(curX, curY, 9, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(curX, curY, 8, 0, Math.PI * 2); ctx.fill();
 
         telemetry.innerHTML = `
-          <div>Tầm xa L = <span class="text-amber-400">${(vx * totalT).toFixed(1)} m</span></div>
-          <div>Độ cao cực đại H = <span class="text-teal-400">${((vy0 * vy0) / (2 * labParams.g)).toFixed(1)} m</span></div>
+          <div>Tầm xa L = <span class="text-amber-400">${maxRange.toFixed(1)} m</span></div>
+          <div>Độ cao cực đại H = <span class="text-teal-400">${maxHeight.toFixed(1)} m</span></div>
           <div>Thời gian bay T = <span class="text-sky-400">${totalT.toFixed(2)} s</span></div>
         `;
       }
-      // 2. OSCILLATION
+      // 2. OSCILLATION (Bounded spring & wave graph)
       else if (appState.activeLab === 'oscillation') {
-        const centerY = H * 0.35, anchorX = 60, eqX = W * 0.45;
-        const x = labParams.amp * Math.cos(labParams.omega * labTime);
-        const massX = eqX + x;
+        const centerY = H * 0.36;
+        const anchorX = 36;
+        const eqX = Math.max(anchorX + 145, W * 0.48);
+        const maxDrawAmp = Math.min(labParams.amp, eqX - anchorX - 45, W - eqX - 35);
+        const xDraw = maxDrawAmp * Math.cos(labParams.omega * labTime);
+        const xReal = labParams.amp * Math.cos(labParams.omega * labTime);
+        const massX = eqX + xDraw;
 
-        ctx.fillStyle = '#475569'; ctx.fillRect(anchorX - 15, centerY - 40, 15, 80);
+        ctx.strokeStyle = 'rgba(148,163,184,0.35)'; ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.moveTo(eqX, centerY - 38); ctx.lineTo(eqX, centerY + 38); ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = '#475569'; ctx.fillRect(anchorX - 12, centerY - 36, 12, 72);
         ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 2.5;
         ctx.beginPath();
         for (let i = 0; i <= 16; i++) {
-          const sx = anchorX + ((massX - 20 - anchorX) * i) / 16;
-          const sy = centerY + (i === 0 || i === 16 ? 0 : (i % 2 === 0 ? -14 : 14));
+          const sx = anchorX + ((massX - 18 - anchorX) * i) / 16;
+          const sy = centerY + (i === 0 || i === 16 ? 0 : (i % 2 === 0 ? -13 : 13));
           if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
         }
         ctx.stroke();
 
         ctx.fillStyle = '#0D9488';
-        ctx.beginPath(); ctx.roundRect(massX - 20, centerY - 22, 40, 44, 8); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(massX - 18, centerY - 20, 36, 40, 8); ctx.fill();
 
-        const graphY = H * 0.75;
+        const graphY = H * 0.76;
+        const graphAmp = Math.min(48, H - graphY - 18);
         ctx.strokeStyle = 'rgba(255,255,255,0.2)';
-        ctx.beginPath(); ctx.moveTo(40, graphY); ctx.lineTo(W - 40, graphY); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(32, graphY); ctx.lineTo(W - 32, graphY); ctx.stroke();
 
         ctx.strokeStyle = '#F59E0B'; ctx.lineWidth = 2.5;
         ctx.beginPath();
-        for (let gx = 40; gx < W - 40; gx += 3) {
-          const tOffset = (gx - 40) * 0.02;
-          const gy = graphY - (labParams.amp * 0.55) * Math.cos(labParams.omega * (labTime - tOffset));
-          if (gx === 40) ctx.moveTo(gx, gy); else ctx.lineTo(gx, gy);
+        for (let gx = 32; gx < W - 32; gx += 3) {
+          const tOffset = (gx - 32) * 0.02;
+          const gy = graphY - (graphAmp * (labParams.amp / 120)) * Math.cos(labParams.omega * (labTime - tOffset));
+          if (gx === 32) ctx.moveTo(gx, gy); else ctx.lineTo(gx, gy);
         }
         ctx.stroke();
 
         const v = -labParams.omega * labParams.amp * Math.sin(labParams.omega * labTime);
         telemetry.innerHTML = `
-          <div>Li độ x = <span class="text-amber-400">${x.toFixed(1)} mm</span></div>
+          <div>Li độ x = <span class="text-amber-400">${xReal.toFixed(1)} mm</span></div>
           <div>Vận tốc v = <span class="text-teal-400">${v.toFixed(1)} mm/s</span></div>
           <div>Chu kì T = <span class="text-sky-400">${((2 * Math.PI) / labParams.omega).toFixed(2)} s</span></div>
         `;
       }
       // 3. WAVE
       else if (appState.activeLab === 'wave') {
-        const leftX = 50, rightX = W - 50, midY = H / 2, len = rightX - leftX, k = labParams.harmonics;
+        const leftX = 40, rightX = W - 40, midY = H * 0.56, len = Math.max(100, rightX - leftX), k = labParams.harmonics;
+        const waveAmp = Math.min(72, H * 0.26);
         ctx.strokeStyle = '#14B8A6'; ctx.lineWidth = 3;
         ctx.beginPath();
         for (let px = 0; px <= len; px += 2) {
-          const py = midY - 75 * Math.sin((k * Math.PI * px) / len) * Math.cos(labParams.freq * 3 * labTime);
+          const py = midY - waveAmp * Math.sin((k * Math.PI * px) / len) * Math.cos(labParams.freq * 3 * labTime);
           if (px === 0) ctx.moveTo(leftX + px, py); else ctx.lineTo(leftX + px, py);
         }
         ctx.stroke();
         for (let n = 0; n <= k; n++) {
           ctx.fillStyle = '#F43F5E';
-          ctx.beginPath(); ctx.arc(leftX + (len * n) / k, midY, 6, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(leftX + (len * n) / k, midY, 5.5, 0, Math.PI * 2); ctx.fill();
         }
         telemetry.innerHTML = `
           <div>Số bó sóng = <span class="text-amber-400">${k} bó</span></div>
@@ -3045,42 +3149,43 @@
           <div>Điều kiện: <span class="text-teal-400">ℓ = ${k}λ/2</span></div>
         `;
       }
-      // 4. EM INDUCTION
+      // 4. EM INDUCTION (Responsive magnet & coil positions without clipping)
       else if (appState.activeLab === 'em') {
-        const coilX = W * 0.62, midY = H * 0.5;
-        const magX = W * 0.28 + Math.sin(labTime * labParams.magSpeed) * 95;
+        const coilX = W * 0.68, midY = H * 0.58;
+        const magAmplitude = Math.min(75, W * 0.14);
+        const magX = W * 0.30 + Math.sin(labTime * labParams.magSpeed) * magAmplitude;
         const dPhi = -Math.cos(labTime * labParams.magSpeed) * labParams.magSpeed * (labParams.turns / 100);
 
-        ctx.strokeStyle = '#F59E0B'; ctx.lineWidth = 4;
+        ctx.strokeStyle = '#F59E0B'; ctx.lineWidth = 3.5;
         for (let i = -4; i <= 4; i++) {
-          ctx.beginPath(); ctx.ellipse(coilX + i * 14, midY, 12, 55, 0, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.ellipse(coilX + i * 12, midY, 10, 48, 0, 0, Math.PI * 2); ctx.stroke();
         }
-        ctx.fillStyle = '#E11D48'; ctx.fillRect(magX - 55, midY - 20, 55, 40);
-        ctx.fillStyle = '#2563EB'; ctx.fillRect(magX, midY - 20, 55, 40);
-        ctx.fillStyle = '#FFF'; ctx.font = 'bold 16px Inter';
-        ctx.fillText('S', magX - 33, midY + 6); ctx.fillText('N', magX + 22, midY + 6);
+        ctx.fillStyle = '#E11D48'; ctx.fillRect(magX - 48, midY - 18, 48, 36);
+        ctx.fillStyle = '#2563EB'; ctx.fillRect(magX, midY - 18, 48, 36);
+        ctx.fillStyle = '#FFF'; ctx.font = 'bold 15px "Be Vietnam Pro", Inter, sans-serif';
+        ctx.fillText('S', magX - 29, midY + 5); ctx.fillText('N', magX + 19, midY + 5);
 
-        const meterX = W * 0.62, meterY = 75;
-        ctx.fillStyle = '#1E293B'; ctx.beginPath(); ctx.arc(meterX, meterY, 34, 0, Math.PI * 2); ctx.fill();
+        const meterX = Math.max(W * 0.68, 250), meterY = 66;
+        ctx.fillStyle = '#1E293B'; ctx.beginPath(); ctx.arc(meterX, meterY, 30, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = '#38BDF8'; ctx.lineWidth = 2; ctx.stroke();
         const needleAngle = -Math.PI / 2 + Math.max(-1.1, Math.min(1.1, dPhi * 0.35));
         ctx.strokeStyle = '#F43F5E'; ctx.lineWidth = 3;
         ctx.beginPath(); ctx.moveTo(meterX, meterY);
-        ctx.lineTo(meterX + 26 * Math.cos(needleAngle), meterY + 26 * Math.sin(needleAngle)); ctx.stroke();
+        ctx.lineTo(meterX + 22 * Math.cos(needleAngle), meterY + 22 * Math.sin(needleAngle)); ctx.stroke();
 
         telemetry.innerHTML = `
           <div>Suất điện động e_c = <span class="text-amber-400">${(dPhi * 1.8).toFixed(2)} V</span></div>
           <div>Số vòng dây N = <span class="text-teal-400">${labParams.turns} vòng</span></div>
         `;
       }
-      // 5. IDEAL GAS
+      // 5. IDEAL GAS (Cleared below telemetry overlay)
       else if (appState.activeLab === 'gas') {
-        const boxLeft = 60, boxTop = 55, boxH = H - 110, maxW = W - 140;
+        const boxLeft = 40, boxTop = 86, boxH = Math.max(120, H - 114), maxW = Math.max(160, W - 96);
         const boxW = (maxW * labParams.vol) / 100;
         const speedFactor = Math.sqrt(labParams.temp / 300) * 1.4;
 
         ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 4; ctx.strokeRect(boxLeft, boxTop, maxW, boxH);
-        ctx.fillStyle = '#0D9488'; ctx.fillRect(boxLeft + boxW, boxTop, 16, boxH);
+        ctx.fillStyle = '#0D9488'; ctx.fillRect(boxLeft + boxW, boxTop, 14, boxH);
 
         gasParticles.forEach(p => {
           if (appState.labPlaying) { p.x += p.vx * speedFactor; p.y += p.vy * speedFactor; }
@@ -3090,7 +3195,7 @@
           if (p.y > boxTop + boxH - 8) { p.y = boxTop + boxH - 8; p.vy = -Math.abs(p.vy); }
 
           ctx.fillStyle = labParams.temp > 420 ? '#F43F5E' : '#38BDF8';
-          ctx.beginPath(); ctx.arc(p.x, p.y, 5, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2); ctx.fill();
         });
 
         const pressure = ((labParams.temp / 300) * (100 / labParams.vol)).toFixed(2);
@@ -3103,21 +3208,21 @@
       // 6. OPTICS
       else if (appState.activeLab === 'optics') {
         const color = wavelengthToRGB(labParams.wavelength);
-        const screenX = W - 90, slitX = 110, midY = H / 2, dSlit = labParams.slitDist * 22;
+        const screenX = W - 75, slitX = Math.min(130, W * 0.25), midY = H * 0.56, dSlit = labParams.slitDist * 20;
 
-        ctx.fillStyle = color; ctx.fillRect(30, midY - 12, 40, 24);
+        ctx.fillStyle = color; ctx.fillRect(28, midY - 12, 36, 24);
         ctx.strokeStyle = color; ctx.lineWidth = 1.5;
         ctx.beginPath();
         ctx.moveTo(slitX, midY - dSlit); ctx.lineTo(screenX, midY);
         ctx.moveTo(slitX, midY + dSlit); ctx.lineTo(screenX, midY);
-        ctx.moveTo(slitX, midY - dSlit); ctx.lineTo(screenX, midY - 60);
-        ctx.moveTo(slitX, midY + dSlit); ctx.lineTo(screenX, midY + 60);
+        ctx.moveTo(slitX, midY - dSlit); ctx.lineTo(screenX, midY - 55);
+        ctx.moveTo(slitX, midY + dSlit); ctx.lineTo(screenX, midY + 55);
         ctx.stroke();
 
         const fringeSpacing = (labParams.wavelength / 500) * (22 / labParams.slitDist);
-        for (let y = 30; y < H - 30; y += 2) {
+        for (let y = 78; y < H - 24; y += 2) {
           const intensity = Math.pow(Math.cos(((y - midY) / fringeSpacing) * Math.PI), 2);
-          ctx.fillStyle = color; ctx.globalAlpha = intensity; ctx.fillRect(screenX, y, 28, 2);
+          ctx.fillStyle = color; ctx.globalAlpha = intensity; ctx.fillRect(screenX, y, 26, 2);
         }
         ctx.globalAlpha = 1;
 
@@ -3127,40 +3232,44 @@
           <div>Khoảng vân i = <span class="text-teal-400">${iVal} mm</span></div>
         `;
       }
-      // 7. RLC FRESNEL VECTOR DIAGRAM
+      // 7. RLC FRESNEL VECTOR DIAGRAM (Auto-scaled vectors to fit canvas)
       else if (appState.activeLab === 'rlc') {
-        const cx = W * 0.48, cy = H * 0.55;
+        const cx = W * 0.45, cy = H * 0.56;
         const R = labParams.rVal, ZL = labParams.zlVal, ZC = labParams.zcVal;
         const Z = Math.sqrt(R * R + Math.pow(ZL - ZC, 2));
-        const phi = Math.atan2(ZL - ZC, R);
         const cosPhi = R / Z;
 
-        // Axes
+        const maxArmY = Math.min(cy - 82, H - cy - 26, 130);
+        const maxArmX = Math.min(W - cx - 95, cx - 40, 175);
+        const vecScale = Math.min(maxArmX / 120, maxArmY / 140, 1.15);
+
         ctx.strokeStyle = 'rgba(255,255,255,0.25)'; ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.moveTo(cx - 140, cy); ctx.lineTo(cx + 180, cy); ctx.stroke(); // I axis
-        ctx.beginPath(); ctx.moveTo(cx, cy - 150); ctx.lineTo(cx, cy + 150); ctx.stroke(); // Vertical
+        ctx.beginPath(); ctx.moveTo(cx - maxArmX * 0.6, cy); ctx.lineTo(cx + maxArmX, cy); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(cx, cy - maxArmY); ctx.lineTo(cx, cy + maxArmY); ctx.stroke();
 
-        // Vector UR (along I)
+        ctx.font = 'bold 12px "Be Vietnam Pro", Inter, sans-serif';
+
+        // Vector UR
         ctx.strokeStyle = '#38BDF8'; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + R * 1.3, cy); ctx.stroke();
-        ctx.fillStyle = '#38BDF8'; ctx.font = 'bold 12px Inter'; ctx.fillText('UR', cx + R * 1.3 + 6, cy + 4);
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + R * vecScale, cy); ctx.stroke();
+        ctx.fillStyle = '#38BDF8'; ctx.fillText('UR', cx + R * vecScale + 6, cy + 4);
 
-        // Vector UL (up)
+        // Vector UL
         ctx.strokeStyle = '#F59E0B';
-        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, cy - ZL * 1.1); ctx.stroke();
-        ctx.fillStyle = '#F59E0B'; ctx.fillText('UL', cx - 22, cy - ZL * 1.1);
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, cy - ZL * vecScale); ctx.stroke();
+        ctx.fillStyle = '#F59E0B'; ctx.fillText('UL', cx - 24, cy - ZL * vecScale + 4);
 
-        // Vector UC (down)
+        // Vector UC
         ctx.strokeStyle = '#A855F7';
-        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, cy + ZC * 1.1); ctx.stroke();
-        ctx.fillStyle = '#A855F7'; ctx.fillText('UC', cx - 22, cy + ZC * 1.1 + 10);
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, cy + ZC * vecScale); ctx.stroke();
+        ctx.fillStyle = '#A855F7'; ctx.fillText('UC', cx - 24, cy + ZC * vecScale + 6);
 
         // Resultant U vector
-        const uEndX = cx + R * 1.3;
-        const uEndY = cy - (ZL - ZC) * 1.1;
-        ctx.strokeStyle = '#10B981'; ctx.lineWidth = 4;
+        const uEndX = cx + R * vecScale;
+        const uEndY = cy - (ZL - ZC) * vecScale;
+        ctx.strokeStyle = '#10B981'; ctx.lineWidth = 3.5;
         ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(uEndX, uEndY); ctx.stroke();
-        ctx.fillStyle = '#10B981'; ctx.fillText('U toàn mạch', uEndX + 8, uEndY);
+        ctx.fillStyle = '#10B981'; ctx.fillText('U mạch', uEndX + 8, uEndY + 4);
 
         telemetry.innerHTML = `
           <div>Tổng trở Z = <span class="text-amber-400">${Z.toFixed(1)} Ω</span></div>
@@ -3168,19 +3277,17 @@
           <div>Trạng thái: <span class="text-sky-400">${Math.abs(ZL - ZC) < 1 ? 'CỘNG HƯỞNG ĐIỆN!' : (ZL > ZC ? 'Cảm kháng (u sớm pha i)' : 'Dung kháng (u trễ pha i)')}</span></div>
         `;
       }
-      // 8. RADIOACTIVE DECAY CURVE
+      // 8. RADIOACTIVE DECAY CURVE (Cleared below telemetry overlay)
       else if (appState.activeLab === 'radioactive') {
-        const padL = 65, padB = H - 45, padT = 50, padR = W - 40;
-        const plotW = padR - padL, plotH = padB - padT;
+        const padL = 52, padB = H - 34, padT = 86, padR = W - 32;
+        const plotW = Math.max(120, padR - padL), plotH = Math.max(100, padB - padT);
         const T = labParams.halfLife;
         const maxT = 16;
         const curT = labTime % maxT;
 
-        // Axes
         ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padB); ctx.lineTo(padR, padB); ctx.stroke();
 
-        // N(t) Decay Curve
         ctx.strokeStyle = '#F43F5E'; ctx.lineWidth = 3;
         ctx.beginPath();
         for (let px = 0; px <= plotW; px += 3) {
@@ -3191,7 +3298,6 @@
         }
         ctx.stroke();
 
-        // Current Marker
         const curRatio = Math.pow(2, -curT / T);
         const mx = padL + (curT / maxT) * plotW;
         const my = padB - curRatio * plotH;
@@ -3542,9 +3648,14 @@
       renderExams();
       selectLab('projectile');
       resizePhysicsCanvas();
+      const canvasContainer = document.getElementById('canvasContainer');
+      if (canvasContainer && window.ResizeObserver) {
+        new ResizeObserver(() => resizePhysicsCanvas()).observe(canvasContainer);
+      }
       drawPhysicsLab();
       renderMath(document.body);
     };
   </script>
 </body>
 </html>
+
